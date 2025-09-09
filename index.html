@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Task Tracker</title>
+  <style>
+    .task { margin: 5px; padding: 5px; border: 1px solid #ccc; }
+    .pending { background-color: #f8d7da; }
+    .in-progress { background-color: #fff3cd; }
+    .done { background-color: #d4edda; }
+  </style>
+</head>
+<body>
+
+<h2>Task Tracker</h2>
+<div id="tasks"></div>
+
+<input type="text" id="newTask" placeholder="Add new task">
+<button onclick="addTask()">Add</button>
+
+<script>
+let tasks = [];
+
+function addTask() {
+    const taskInput = document.getElementById('newTask');
+    const task = { name: taskInput.value, status: 'pending' };
+    tasks.push(task);
+    taskInput.value = '';
+    renderTasks();
+}
+
+function changeStatus(index) {
+    const statuses = ['pending', 'in-progress', 'done'];
+    let currentIndex = statuses.indexOf(tasks[index].status);
+    tasks[index].status = statuses[(currentIndex + 1) % statuses.length];
+    renderTasks();
+}
+
+function renderTasks() {
+    const container = document.getElementById('tasks');
+    container.innerHTML = '';
+    tasks.forEach((task, i) => {
+        const div = document.createElement('div');
+        div.className = `task ${task.status}`;
+        div.innerHTML = `${task.name} - ${task.status} <button onclick="changeStatus(${i})">Next</button>`;
+        container.appendChild(div);
+    });
+}
+</script>
+
+</body>
+</html>
